@@ -6,7 +6,7 @@ import { TechTag } from './TechTag'
 
 export function Stack() {
   return (
-    <section className="section" id="stack" aria-labelledby="stack-title">
+    <section className="section" id="stack" aria-labelledby="stack-title" data-nav="stack">
       <Reveal className="section-head">
         <h2 id="stack-title">The tools, by the layer they live in.</h2>
       </Reveal>

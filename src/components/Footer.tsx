@@ -6,7 +6,6 @@ import { SiGithub } from 'react-icons/si'
 import { profile } from '../data'
 
 const WORD = 'RISABH'
-const COLORS = ['#5b6cff', '#7b5cff', '#a14cf0', '#e0336f', '#ff5a36', '#ff9b3d']
 
 function useDelhiTime() {
   const fmt = () =>
@@ -59,7 +58,6 @@ export function Footer() {
         {WORD.split('').map((ch, i) => (
           <motion.span
             key={i}
-            style={{ color: COLORS[i] }}
             initial={reduce ? false : { y: '70%', opacity: 0 }}
             whileInView={{ y: '0%', opacity: 1 }}
             viewport={{ once: true, margin: '0px 0px -5% 0px' }}

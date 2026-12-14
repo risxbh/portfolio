@@ -12,21 +12,25 @@ const LINKS: { id: string; label: string; icon: IconType }[] = [
   { id: 'contact', label: 'Contact', icon: LuMail },
 ]
 
-/** Which section is currently in the middle of the screen. */
+/** The header link for whatever sits a little above the middle of the screen. */
 function useActiveSection() {
   const [active, setActive] = useState<string | null>(null)
   useEffect(() => {
-    const els = LINKS.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[]
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) })
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    els.forEach((el) => io.observe(el))
-    const top = () => { if (window.scrollY < 200) setActive(null) }
-    window.addEventListener('scroll', top, { passive: true })
-    return () => { io.disconnect(); window.removeEventListener('scroll', top) }
+    let raf = 0
+    const check = () => {
+      const line = window.innerHeight * 0.4
+      let found: string | null = null
+      document.querySelectorAll<HTMLElement>('[data-nav]').forEach((el) => {
+        const r = el.getBoundingClientRect()
+        if (r.top <= line && r.bottom > line) found = el.dataset.nav ?? null
+      })
+      setActive(found)
+    }
+    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(check) }
+    check()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf) }
   }, [])
   return active
 }
@@ -61,9 +65,9 @@ export function Nav() {
               <svg viewBox="0 0 40 40">
                 <defs>
                   <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#2b44ff" />
-                    <stop offset="0.5" stopColor="#8a3ffc" />
-                    <stop offset="1" stopColor="#ff5a36" />
+                    <stop offset="0" stopColor="#6FA8FF" />
+                    <stop offset="0.5" stopColor="#6FA8FF" />
+                    <stop offset="1" stopColor="#FF7A3D" />
                   </linearGradient>
                 </defs>
                 <circle cx="20" cy="20" r="17" className="ring-track" />

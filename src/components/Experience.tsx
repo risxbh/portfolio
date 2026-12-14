@@ -14,7 +14,7 @@ export function Experience() {
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 28 })
 
   return (
-    <section className="section" id="experience" aria-labelledby="exp-title">
+    <section className="section" id="experience" aria-labelledby="exp-title" data-nav="experience">
       <Reveal className="section-head">
         <h2 id="exp-title">Three roles, each one further down the stack.</h2>
         <p className="section-lede">

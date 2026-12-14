@@ -19,7 +19,7 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
   return <span ref={ref}>{n}{suffix}</span>
 }
 
-const STAT_COLORS = ['#2b44ff', '#e0336f', '#0f9b8e', '#f07a1a']
+const STAT_COLORS = ['#6FA8FF', '#FF7A3D', '#6FA8FF', '#FF7A3D']
 const LOGOS: Record<string, string | null> = {
   chat: './work/chat-logo.png',
   calling: null,
@@ -30,13 +30,13 @@ const LOGOS: Record<string, string | null> = {
 
 export function About() {
   return (
-    <section className="section about" id="about" aria-labelledby="about-title">
+    <section className="section about" id="about" aria-labelledby="about-title" data-nav="about">
       <div className="about-grid">
         <div className="about-copy">
           <Reveal>
             <h2 id="about-title" className="about-lead">
-              I make products feel <Mark c="#ff5a36">instant</Mark>. Mostly backend, always{' '}
-              <Mark c="#8a3ffc" delay={0.2}>end to end</Mark>.
+              I make products feel <Mark c="#FF7A3D">instant</Mark>. Mostly backend, always{' '}
+              <Mark c="#6FA8FF" delay={0.2}>end to end</Mark>.
             </h2>
           </Reveal>
           <Reveal delay={0.08}>

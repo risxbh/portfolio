@@ -20,7 +20,7 @@ export function Contact() {
   }
 
   return (
-    <section className="contact" id="contact" aria-labelledby="contact-title">
+    <section className="contact" id="contact" aria-labelledby="contact-title" data-nav="contact">
       <span className="contact-glow g1" aria-hidden /><span className="contact-glow g2" aria-hidden />
       <div className="contact-inner">
         <h2 id="contact-title">I'm interviewing now. Email is the fastest way to reach me.</h2>

@@ -4,7 +4,8 @@ import { FaApple, FaGooglePlay } from 'react-icons/fa6'
 import { LuArrowUpRight, LuBot, LuCalendar, LuGlobe, LuUserRoundCheck } from 'react-icons/lu'
 import { moreProjects, work, type Work as W } from '../data'
 import { tech, ui } from '../icons'
-import { BroomitVisual, BrowserMock, CallMock, ChatMock, PhoneFan } from './mocks'
+import { CallMock, ChatMock, PhoneFan } from './mocks'
+import { BroomitTracker, SiteMock } from './ServiceMocks'
 import { Reveal, rise, stagger } from './Reveal'
 import { TechList } from './TechTag'
 
@@ -12,8 +13,8 @@ const VISUALS: Record<W['id'], ReactNode> = {
   chat: <ChatMock />,
   calling: <CallMock />,
   app: <PhoneFan />,
-  broomit: <BroomitVisual />,
-  web: <BrowserMock />,
+  broomit: <BroomitTracker />,
+  web: <SiteMock />,
 }
 
 const LOGOS: Partial<Record<W['id'], string>> = {
@@ -120,7 +121,7 @@ function CaseStudy({ w, flip }: { w: W; flip: boolean }) {
 
 export function Work() {
   return (
-    <section className="section work" id="work" aria-labelledby="work-title">
+    <section className="section work" id="work" aria-labelledby="work-title" data-nav="work">
       <Reveal className="section-head">
         <h2 id="work-title">Things I've built and shipped.</h2>
         <p className="section-lede">

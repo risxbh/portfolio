@@ -1,19 +1,21 @@
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import { LuBot, LuCheck, LuCheckCheck, LuPhone, LuSearch, LuMapPin, LuCalendarClock, LuCreditCard, LuNavigation } from 'react-icons/lu'
+import { LuBot, LuCheckCheck, LuPhone, LuSearch } from 'react-icons/lu'
 import { SiWhatsapp } from 'react-icons/si'
 
 /** Steps through `total` frames while the element is on screen, then loops. */
-function useTicker(total: number, ms: number) {
+function useTicker(total: number, ms: number, progress?: number) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { margin: '-15% 0px' })
   const reduce = useReducedMotion()
   const [step, setStep] = useState(reduce ? total : 0)
   useEffect(() => {
-    if (!inView || reduce) return
+    if (!inView || reduce || progress !== undefined) return
     const t = window.setInterval(() => setStep((s) => (s >= total + 3 ? 0 : s + 1)), ms)
     return () => window.clearInterval(t)
-  }, [inView, reduce, total, ms])
+  }, [inView, reduce, total, ms, progress])
+  // When a scroll position drives the mock, progress (0..1) picks the frame directly.
+  if (progress !== undefined) return { ref, step: Math.min(total, Math.floor(progress * (total + 0.999))) }
   return { ref, step: Math.min(step, total) }
 }
 
@@ -34,8 +36,8 @@ const CHAT = [
   { from: 'them', text: 'Thank you so much 🙏' },
 ]
 
-export function ChatMock() {
-  const { ref, step } = useTicker(CHAT.length, 1500)
+export function ChatMock({ progress }: { progress?: number } = {}) {
+  const { ref, step } = useTicker(CHAT.length, 1500, progress)
   return (
     <div className="mock chat-mock" ref={ref} aria-hidden>
       <div className="win-bar">
@@ -102,8 +104,8 @@ const CALL = [
   { who: 'bot', text: 'Bhej diya! WhatsApp check kar lijiye. Dhanyavaad!' },
 ]
 
-export function CallMock() {
-  const { ref, step } = useTicker(CALL.length, 1700)
+export function CallMock({ progress }: { progress?: number } = {}) {
+  const { ref, step } = useTicker(CALL.length, 1700, progress)
   const [secs, setSecs] = useState(0)
   useEffect(() => setSecs(step * 6 + 3), [step])
   const mm = String(Math.floor(secs / 60)).padStart(2, '0')
@@ -160,12 +162,25 @@ export function CallMock() {
 
 /* ---------------- Broomees App ---------------- */
 
-export function PhoneFan() {
+export function PhoneFan({ progress }: { progress?: number } = {}) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y1 = useTransform(scrollYProgress, [0, 1], [60, -60])
   const y2 = useTransform(scrollYProgress, [0, 1], [20, -20])
   const y3 = useTransform(scrollYProgress, [0, 1], [90, -40])
+  if (progress !== undefined) {
+    // scroll-driven: the three screens start stacked, then fan out and settle
+    const k = Math.min(1, progress / 0.7)
+    const e = 1 - Math.pow(1 - k, 3)
+    const lift = Math.min(1, Math.max(0, (progress - 0.7) / 0.3))
+    return (
+      <div className="phone-fan pf-scroll" ref={ref}>
+        <img className="pf pf-l" style={{ transform: `translateX(${-e * 70}%) translateY(${8 + (1 - e) * 4}%) rotate(${-e * 12}deg) scale(${0.9 + e * 0.05})`, opacity: 0.4 + e * 0.6 }} src="./work/app-booking.webp" alt="Booking details screen with a step-by-step progress tracker" />
+        <img className="pf pf-r" style={{ transform: `translateX(${e * 70}%) translateY(${8 + (1 - e) * 4}%) rotate(${e * 12}deg) scale(${0.9 + e * 0.05})`, opacity: 0.4 + e * 0.6 }} src="./work/app-attendance.webp" alt="Attendance screen in the Broomees app" />
+        <img className="pf pf-c" style={{ transform: `translateY(${-lift * 4}%) scale(${0.92 + e * 0.08})` }} src="./work/app-home.webp" alt="Broomees app home screen with service categories" />
+      </div>
+    )
+  }
   return (
     <div className="phone-fan" ref={ref}>
       <motion.img style={{ y: y1 }} className="pf pf-l" src="./work/app-booking.webp" alt="Booking details screen showing a step-by-step booking progress tracker" loading="lazy" />
@@ -175,90 +190,3 @@ export function PhoneFan() {
   )
 }
 
-/* ---------------- Broomit ---------------- */
-
-export function BroomitVisual() {
-  const { ref, step } = useTicker(15, 400)
-  const left = 15 - step
-  return (
-    <div className="broomit-vis" ref={ref}>
-      <img className="bm-banner" src="./work/broomit-banner.webp" alt="Broomit banner: get work done in 15 minutes" loading="lazy" />
-      <motion.img
-        className="bm-phone"
-        src="./work/broomit-app.webp"
-        alt="Broomit screen in the Broomees app"
-        loading="lazy"
-        initial={{ rotate: 8, y: 40, opacity: 0 }}
-        whileInView={{ rotate: 4, y: 0, opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ type: 'spring', stiffness: 80, damping: 16 }}
-      />
-      <div className="bm-eta" aria-hidden>
-        <LuNavigation />
-        <div>
-          <b>{left > 0 ? `Arriving in ${left} min` : 'Worker has arrived'}</b>
-          <small>Sunita · verified · 1.2 km</small>
-        </div>
-        <span className="bm-ring" style={{ ['--p' as string]: `${(step / 15) * 100}%` }} />
-      </div>
-    </div>
-  )
-}
-
-/* ---------------- Broomees website ---------------- */
-
-const SERVICES = [
-  ['cooks-color', 'Cooks'], ['allRounder-color', 'All rounder'], ['babysitter-color', 'Babysitter'],
-  ['elderCare-color', 'Elderly care'], ['24hrs-color', '24 hr maid'], ['domesticHelp-color', 'Domestic help'],
-  ['24hrsJapa-color', 'Japa'], ['broomit-color', 'Broomit'],
-]
-const STEPS = [
-  { icon: LuMapPin, label: 'Address' },
-  { icon: LuCalendarClock, label: 'Shift' },
-  { icon: LuCreditCard, label: 'Pay' },
-  { icon: LuCheck, label: 'Booked' },
-]
-
-export function BrowserMock() {
-  const { ref, step } = useTicker(STEPS.length, 1100)
-  return (
-    <div className="mock browser-mock" ref={ref} aria-hidden>
-      <div className="win-bar">
-        <span /><span /><span />
-        <em className="url">broomees.com/book</em>
-      </div>
-      <div className="bm-body">
-        <div className="svc-grid">
-          {SERVICES.map(([f, l], i) => (
-            <motion.div
-              key={f}
-              className="svc"
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.05 * i }}
-            >
-              <img src={`./work/${f}.svg`} alt="" />
-              <span>{l}</span>
-            </motion.div>
-          ))}
-        </div>
-        <div className="stepper">
-          {STEPS.map((s, i) => {
-            const Icon = s.icon
-            return (
-              <div key={s.label} className={`st${i < step ? ' done' : ''}${i === step ? ' now' : ''}`}>
-                <span className="st-dot"><Icon /></span>
-                <span>{s.label}</span>
-              </div>
-            )
-          })}
-          <span className="st-bar" style={{ ['--p' as string]: `${(Math.min(step, STEPS.length - 1) / (STEPS.length - 1)) * 100}%` }} />
-        </div>
-        <div className="seo-row">
-          <span>✓ Structured data</span><span>✓ Sitemap</span><span>✓ Share cards</span><span>✓ Server pricing</span>
-        </div>
-      </div>
-    </div>
-  )
-}
