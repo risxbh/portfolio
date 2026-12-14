@@ -1520,3 +1520,44 @@ html { scroll-padding-top: 0; }
 .warp.on .warp-label { transform: none; opacity: 1; }
 .warp-line { position: absolute; left: 0; top: 50%; height: 2px; width: 100%; margin-top: 2.6rem; background: var(--signal); transform: scaleX(0); transform-origin: left; }
 .warp.on .warp-line { transform: scaleX(1); transition: transform 0.4s var(--ease); }
+
+/* ---------- Landing: decode, live cable, drafting notes ---------- */
+.intro-inner { display: inline-flex; align-items: center; gap: 0.22em; will-change: transform; }
+.decode { white-space: pre; }
+.decode .g { color: var(--cobalt); opacity: 0.75; }
+.intro-icon { display: inline-grid; place-items: center; width: 0.62em; height: 0.62em; font-size: 0.62em; border-radius: 0.14em; border: 2px solid currentColor; color: var(--cobalt); padding: 0.08em; }
+.intro-icon svg { width: 0.62em; height: 0.62em; }
+.l2 .intro-icon { color: var(--signal); }
+.intro-icon.screen.on { animation: screenPing 0.8s ease-out 3.6s infinite; }
+@keyframes screenPing { 0% { box-shadow: 0 0 0 0 rgba(255, 122, 61, 0.55); } 100% { box-shadow: 0 0 0 0.25em rgba(255, 122, 61, 0); } }
+
+.intro-draft { position: absolute; inset: 0; pointer-events: none; }
+.intro-cable { position: absolute; inset: 0; overflow: visible; }
+.cable-line { fill: none; stroke: rgba(111, 168, 255, 0.45); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawCable 1.4s 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.cable-glow { fill: none; stroke: var(--signal); stroke-width: 2; stroke-dasharray: 0.06 0.94; stroke-dashoffset: 1; opacity: 0; animation: cableRun 2.4s linear 2.2s infinite; }
+@keyframes drawCable { to { stroke-dashoffset: 0; } }
+@keyframes cableRun { 0% { opacity: 0.9; stroke-dashoffset: 1.06; } 100% { opacity: 0.9; stroke-dashoffset: 0; } }
+.cable-packet { fill: #fff; stroke: var(--signal); stroke-width: 2.5; opacity: 0; animation: fadeIn 0.3s 2.2s forwards; filter: drop-shadow(0 0 6px rgba(255, 122, 61, 0.9)); }
+@keyframes fadeIn { to { opacity: 1; } }
+
+.note {
+  position: absolute; white-space: nowrap; font-family: var(--mono); font-size: 0.72rem; color: var(--muted);
+  padding: 0.2rem 0.45rem; border: 1px dashed var(--line); border-radius: 4px; background: rgba(10, 31, 56, 0.7);
+  opacity: 0; animation: fadeIn 0.5s 2s forwards;
+}
+.note.n-sock { transform: translate(-50%, calc(-100% - 5.2rem)); }
+.note.n-screen { transform: translate(-50%, 3.6rem); color: var(--signal); border-color: rgba(255, 122, 61, 0.4); }
+.crop { position: absolute; width: 22px; height: 22px; border-color: rgba(111, 168, 255, 0.5); border-style: solid; opacity: 0; animation: fadeIn 0.6s 1.6s forwards; }
+.crop.c1 { top: 13vh; left: 5vw; border-width: 1.5px 0 0 1.5px; }
+.crop.c2 { top: 13vh; right: 5vw; border-width: 1.5px 1.5px 0 0; }
+.crop.c3 { bottom: 9vh; left: 5vw; border-width: 0 0 1.5px 1.5px; }
+.crop.c4 { bottom: 9vh; right: 5vw; border-width: 0 1.5px 1.5px 0; }
+.fig { position: absolute; left: 5vw; bottom: calc(9vh - 2rem); font-family: var(--mono); font-size: 0.7rem; color: var(--muted); opacity: 0; animation: fadeIn 0.6s 2.4s forwards; }
+
+.scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--signal) 30%, var(--signal) 70%, transparent); box-shadow: 0 0 18px rgba(255, 122, 61, 0.7); opacity: 0; animation: scan 1.6s 0.2s cubic-bezier(0.65, 0, 0.35, 1) forwards; pointer-events: none; }
+@keyframes scan { 0% { top: 0; opacity: 0; } 10% { opacity: 0.9; } 90% { opacity: 0.6; } 100% { top: 100%; opacity: 0; } }
+
+.scroll-cue { flex-direction: column; gap: 0.6rem; bottom: 3.5vh; opacity: 1; }
+.wheel { width: 22px; height: 34px; border: 1.5px solid var(--muted); border-radius: 12px; position: relative; }
+.wheel i { position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--signal); animation: wheel 1.6s ease-in-out infinite; }
+@keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
